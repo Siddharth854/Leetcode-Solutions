@@ -3,7 +3,7 @@ class Solution {
         long ab = lcm(a, b);
         long ac = lcm(a, c);
         long bc = lcm(b, c);
-        long abc = lcm(ab, c);
+        long abc = lcm(ab, c); 
         long left = 1, right = 2000000000;
         while (left < right) {
             long mid = left + (right - left) / 2;
