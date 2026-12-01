@@ -1,24 +1,27 @@
 class Solution {
-  public int nthUglyNumber(int n, long a, long b, long c) {
-    final long ab = a * b / gcd(a, b);
-    final long ac = a * c / gcd(a, c);
-    final long bc = b * c / gcd(b, c);
-    final long abc = a * bc / gcd(a, bc);
-    int l = 1;
-    int r = 2_000_000_000;
-
-    while (l < r) {
-      final int m = (l + r) / 2;
-      if (m / a + m / b + m / c - m / ab - m / ac - m / bc + m / abc >= n)
-        r = m;
-      else
-        l = m + 1;
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        long ab = lcm(a, b);
+        long ac = lcm(a, c);
+        long bc = lcm(b, c);
+        long abc = lcm(ab, c);
+        long left = 1, right = 2000000000;
+        while (left < right) {
+            long mid = left + (right - left) / 2;
+            long cnt = mid / a + mid / b + mid / c - mid / ab - mid / ac - mid / bc + mid / abc;
+            if (cnt < n) left = mid + 1;
+            else right = mid;
+        }
+        return (int)left;
     }
-
-    return l;
-  }
-
-  private long gcd(long a, long b) {
-    return b == 0 ? a : gcd(b, a % b);
-  }
+    private long lcm(long x, long y) {
+        return x * y / gcd(x, y);
+    }
+    private long gcd(long x, long y) {
+        while (y != 0) {
+            long t = y;
+            y = x % y;
+            x = t;
+        }
+        return x;
+    }
 }
